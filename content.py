@@ -16,12 +16,12 @@ CONTENT = {
 
     # Intro screen
     "title": "Happy 1st Monthsary",
-    "subtitle": "One month of us, and I'd choose you all over again. I made you a little something...",
+    "subtitle": "One month of us, and I'd choose you all over again. Here are some purple tulips for my favorite person...",
 
     # The cheeky question screen
     "question": "Before anything else... do you love me? 🥺",
 
-    # Mini game: how many hearts she must catch to unlock the next part
+    # Mini game: how many tulips she must catch to unlock the next part
     "hearts_to_catch": 10,
 
     # Flip cards: reasons I love you (any number works, 6 looks nicest)

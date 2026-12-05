@@ -1,6 +1,20 @@
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const TULIP_SRC = "/static/tulip.svg";
+// Put an emoji, or our purple tulip drawing for 🌷, inside an element
+function fill(el, emoji) {
+  if (emoji === "🌷") {
+    const img = document.createElement("img");
+    img.src = TULIP_SRC;
+    img.alt = "";
+    img.draggable = false;
+    img.className = "tulip-fill";
+    el.appendChild(img);
+  } else {
+    el.textContent = emoji;
+  }
+}
 
 /* ---------- screen navigation ---------- */
 function show(id) {
@@ -12,11 +26,11 @@ function show(id) {
 $$("[data-next]").forEach((b) => b.addEventListener("click", () => show(b.dataset.next)));
 
 /* ---------- floating background ---------- */
-const bgEmojis = ["💖", "💕", "🌸", "✨", "💗", "🦋", "🌷", "💞"];
+const bgEmojis = ["🌷", "🌷", "🌷", "💜", "✨", "🦋", "💜", "🌷"];
 function spawnBg() {
   const e = document.createElement("span");
   e.className = "bg-float";
-  e.textContent = pick(bgEmojis);
+  fill(e, pick(bgEmojis));
   e.style.left = Math.random() * 100 + "vw";
   e.style.fontSize = 12 + Math.random() * 18 + "px";
   const dur = 8 + Math.random() * 8;
@@ -32,15 +46,15 @@ const counter = $("#counter");
 if (counter) {
   const since = new Date(counter.dataset.since + "T00:00:00");
   const days = Math.floor((Date.now() - since) / 86400000);
-  if (!isNaN(days) && days >= 0) counter.textContent = `${days} days of us 💞`;
+  if (!isNaN(days) && days >= 0) counter.textContent = `${days} days of us 💜`;
 }
 
-/* ---------- little heart bursts ---------- */
+/* ---------- little tulip bursts ---------- */
 function burst(x, y, n = 14) {
   for (let i = 0; i < n; i++) {
     const h = document.createElement("span");
     h.className = "burst";
-    h.textContent = pick(["💖", "💕", "💗", "✨"]);
+    fill(h, pick(["🌷", "💜", "✨", "🌷"]));
     const a = (Math.PI * 2 * i) / n;
     const r = 60 + Math.random() * 60;
     h.style.left = x + "px";
@@ -85,7 +99,7 @@ yesBtn.addEventListener("click", (e) => {
   }, 600);
 });
 
-/* ---------- catch the hearts game ---------- */
+/* ---------- catch the tulips game ---------- */
 const goal = parseInt($("#game").dataset.goal, 10) || 10;
 const playArea = $("#playArea");
 let caught = 0;
@@ -109,7 +123,7 @@ function spawnHeart() {
   const h = document.createElement("button");
   h.type = "button";
   h.className = "catch-heart";
-  h.textContent = pick(["💖", "💗", "💓", "💘", "💝", "❤️"]);
+  fill(h, "🌷");
   h.style.left = 3 + Math.random() * 82 + "%";
   h.style.animationDuration = 2.6 + Math.random() * 2 + "s";
   h.addEventListener("pointerdown", (e) => catchHeart(h, e));
@@ -150,7 +164,7 @@ const envelope = $("#envelope");
 const modal = $("#letterModal");
 
 function confetti(n = 140) {
-  const colors = ["#f7797d", "#e0436b", "#ffd1dc", "#fff", "#f9c74f", "#c77dff"];
+  const colors = ["#9b5de5", "#7b2cbf", "#c77dff", "#e0c3fc", "#fff", "#62b878"];
   for (let i = 0; i < n; i++) {
     const c = document.createElement("i");
     c.className = "confetti";
@@ -171,7 +185,7 @@ function openEnvelope() {
     return;
   }
   envelope.classList.add("open");
-  $("#mailHint").textContent = "💗";
+  $("#mailHint").textContent = "💜";
   setTimeout(() => {
     confetti();
     modal.classList.remove("hidden");

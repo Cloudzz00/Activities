@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ c.title }}, {{ c.her_name }} 💖</title>
+  <title>{{ c.title }}, {{ c.her_name }} 💜🌷</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
@@ -14,36 +14,40 @@
 
   <!-- 1. Intro -->
   <section class="screen active" id="intro">
-    <h1 class="title">{{ c.title }}, {{ c.her_name }}! <span class="beat">💖</span></h1>
+    <h1 class="title">{{ c.title }}, {{ c.her_name }}! <span class="beat"><img class="tulip-img" src="{{ url_for('static', filename='tulip.svg') }}" alt=""></span></h1>
     <p class="subtitle">{{ c.subtitle }}</p>
     {% if c.since %}
     <p class="counter" id="counter" data-since="{{ c.since }}"></p>
     {% endif %}
     <div class="heart-row" aria-hidden="true">
-      <span>❤️</span><span>💝</span><span>💞</span><span>💗</span><span>❤️</span>
+      <img class="tulip-img" src="{{ url_for('static', filename='tulip.svg') }}" alt="">
+      <img class="tulip-img" src="{{ url_for('static', filename='tulip.svg') }}" alt="">
+      <img class="tulip-img" src="{{ url_for('static', filename='tulip.svg') }}" alt="">
+      <img class="tulip-img" src="{{ url_for('static', filename='tulip.svg') }}" alt="">
+      <img class="tulip-img" src="{{ url_for('static', filename='tulip.svg') }}" alt="">
     </div>
     <button class="btn" data-next="ask">Start the Celebration 🎉</button>
   </section>
 
   <!-- 2. The question -->
   <section class="screen" id="ask">
-    <div class="emoji-big">🐻💌</div>
+    <div class="emoji-big">🐻💜</div>
     <h2 class="title small">{{ c.question }}</h2>
     <div class="choices">
-      <button class="btn" id="yesBtn">Yes 💕</button>
+      <button class="btn" id="yesBtn">Yes 💜</button>
       <button class="btn ghost" id="noBtn">No</button>
     </div>
   </section>
 
-  <!-- 3. Catch the hearts -->
+  <!-- 3. Catch the tulips -->
   <section class="screen" id="game" data-goal="{{ c.hearts_to_catch }}">
     <h2 class="title small">I knew it! 😚</h2>
-    <p class="subtitle">Now catch <b>{{ c.hearts_to_catch }}</b> falling hearts to unlock your surprise</p>
+    <p class="subtitle">Now catch <b>{{ c.hearts_to_catch }}</b> falling tulips to unlock your surprise</p>
     <div class="progress"><div class="bar" id="bar"></div></div>
-    <p class="score"><span id="score">0</span> / {{ c.hearts_to_catch }} 💘</p>
+    <p class="score"><span id="score">0</span> / {{ c.hearts_to_catch }} <img class="tulip-img inline" src="{{ url_for('static', filename='tulip.svg') }}" alt=""></p>
     <div class="play-area" id="playArea">
       <div class="game-done hidden" id="gameDone">
-        <p class="title small">You caught all my love! 🥰</p>
+        <p class="title small">You caught all my tulips! 🥰</p>
         <button class="btn" data-next="reasons">Continue ➜</button>
       </div>
     </div>
@@ -52,18 +56,18 @@
   <!-- 4. Reasons (flip cards) -->
   <section class="screen" id="reasons">
     <h2 class="title small">Reasons I love you</h2>
-    <p class="subtitle">Tap each card to flip it 💭</p>
+    <p class="subtitle">Tap each tulip card to flip it 💭</p>
     <div class="cards">
       {% for r in c.reasons %}
       <button class="card" type="button">
         <div class="card-inner">
-          <div class="face front"><span class="num">{{ loop.index }}</span><span>tap me</span></div>
+          <div class="face front"><img class="tulip-img" src="{{ url_for('static', filename='tulip.svg') }}" alt=""><span class="num">{{ loop.index }}</span><span>tap me</span></div>
           <div class="face back">{{ r }}</div>
         </div>
       </button>
       {% endfor %}
     </div>
-    <button class="btn hidden" id="toEnvelope" data-next="mail">One last thing... 💌</button>
+    <button class="btn hidden" id="toEnvelope" data-next="mail">One last thing... 💜</button>
   </section>
 
   <!-- 5. Envelope -->
@@ -73,17 +77,18 @@
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
       <div class="env-back"></div>
       <div class="letter-peek">
-        <p class="peek-text">For you 💗</p>
+        <p class="peek-text">For you 💜</p>
       </div>
       <div class="env-pocket"></div>
       <div class="env-flap"></div>
-      <div class="seal">💗</div>
+      <div class="seal"><img class="tulip-img" src="{{ url_for('static', filename='tulip.svg') }}" alt=""></div>
     </div>
   </section>
 
   <!-- Full letter -->
   <div class="letter-modal hidden" id="letterModal" role="dialog" aria-modal="true">
     <article class="letter">
+      <img class="tulip-img" src="{{ url_for('static', filename='tulip.svg') }}" alt="">
       <p class="greeting">{{ c.letter_greeting }}</p>
       {% for p in c.letter_body %}
       <p class="para" style="animation-delay: {{ 0.4 + loop.index0 * 0.6 }}s">{{ p }}</p>

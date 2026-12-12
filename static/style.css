@@ -141,15 +141,15 @@ body {
   width: min(720px, 100%);
 }
 @media (max-width: 600px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.card { background: none; border: none; perspective: 1000px; aspect-ratio: 1 / 1; cursor: pointer; font: inherit; }
+.card { background: none; border: none; perspective: 1000px; min-width: 0; padding: 0; cursor: pointer; font: inherit; }
 .card-inner {
-  position: relative; width: 100%; height: 100%;
+  display: grid; width: 100%; height: 100%;
   transition: transform .7s cubic-bezier(.4, .2, .2, 1);
   transform-style: preserve-3d;
 }
 .card.flipped .card-inner { transform: rotateY(180deg); }
 .face {
-  position: absolute; inset: 0;
+  grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere;
   border-radius: 18px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: .8rem;
@@ -157,7 +157,7 @@ body {
   -webkit-backface-visibility: hidden;
   box-shadow: 0 8px 20px rgba(75, 29, 120, .15);
 }
-.front { background: linear-gradient(135deg, var(--pink), #7b2cbf); color: #fff; gap: .2rem; font-size: .85rem; }
+.front { aspect-ratio: 1; width: 100%; min-height: 100%; background: linear-gradient(135deg, var(--pink), #7b2cbf); color: #fff; gap: .2rem; font-size: .85rem; }
 .front .num { font-family: "Dancing Script", cursive; font-size: 2.8rem; line-height: 1; }
 .back { background: #fff; color: var(--rose); transform: rotateY(180deg); font-size: clamp(.8rem, 2.2vw, 1rem); line-height: 1.4; }
 

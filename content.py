@@ -26,12 +26,12 @@ CONTENT = {
 
     # Flip cards: reasons I love you (any number works, 6 looks nicest)
     "reasons": [
-        "Your smile makes my worst days instantly better.",
-        "The way you laugh at my jokes, even the bad ones.",
-        "You make me feel safe just by being there.",
-        "Talking to you never gets old, not even at 3am.",
-        "You care about the little things, and it shows.",
-        "You're my favorite notification. Always.",
+        "You smile in Italy and somehow I’m smiling here in the Philippines.",
+        "You make time for us, even when my night is still your afternoon.",
+        "You tell me the little things about your day, and I feel like I was there.",
+        "One “Babyyyyy” from you and I’m grinning at my phone.",
+        "I love how we can sit quietly on a call and still feel close.",
+        "You make me dream of ordinary things, like holding your hand on a walk.",
     ],
 
     # The letter inside the envelope

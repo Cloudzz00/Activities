@@ -5,10 +5,10 @@ Everything she sees (names, reasons, the letter) comes from here.
 
 CONTENT = {
     # What you call her (shown in the title)
-    "her_name": "Beautiful",
+    "her_name": "Baby",
 
     # Your name / sign-off at the bottom of the letter
-    "your_name": "Your Love",
+    "your_name": "Your Baby",
 
     # The day you became official (YYYY-MM-DD). Used for the "days together" counter.
     # Set to "" to hide the counter.
@@ -35,7 +35,7 @@ CONTENT = {
     ],
 
     # The letter inside the envelope
-    "letter_greeting": "My love,",
+    "letter_greeting": "My Baby,",
     "letter_body": [
         "Happy 1st monthsary! I can't believe it's already been a month since you said yes.",
         "Thank you for every conversation, every laugh, and every moment you've shared with me. "

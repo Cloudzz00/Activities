@@ -34,3 +34,33 @@ Then open http://localhost:5000
 
 > Tip: free Render services fall asleep when idle, so the first visit can take ~30–50 seconds.
 > Open the link yourself a minute before you send it so it's already awake.
+
+## 💌 Reply and private inbox
+
+On Render, open the web service’s **Environment** settings. Add these values
+there, keep them out of Git, then save and redeploy the updated code.
+
+| Variable | Value |
+| --- | --- |
+| INBOX_PASSWORD | A unique random password from a password manager, at least 24 characters. Keep this for yourself. |
+| DATABASE_URL | The connection URL for a dedicated persistent PostgreSQL database. Use Render’s internal database URL in the same region or a TLS-enabled external connection. The database user needs permission to create the replies table. |
+| RESEND_API_KEY | A sending key from https://resend.com/api-keys |
+| EMAIL_FROM | A sender on your verified Resend domain |
+| EMAIL_TO | Your personal email address |
+
+Use HTTPS. Open the letter and choose **Write Back to Me** to send a test.
+Visit **/inbox** on your site and enter the password. Check the email itself,
+including spam. “Email accepted” means Resend accepted the request.
+If email fails, the letter stays in the inbox. There is no automatic resend.
+Lock the inbox and close the tab when finished on a shared device.
+
+Anyone with the site URL can write a reply. The sender is unverified.
+The server allows one new reply per 30-second window across the site.
+Replies are stored as plain text in the database and sent via Resend.
+Use a database plan that won't expire and maintain backups for keepsakes.
+
+For local development, install requirements and export INBOX_PASSWORD in
+the shell before starting the server. With no DATABASE_URL outside Render,
+letters stay in instance/letters.sqlite3. Missing email settings leave them
+in the inbox only. Without an inbox password, submissions are disabled.
+Run `python -m unittest -v` for isolated tests with simulated email.

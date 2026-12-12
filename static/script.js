@@ -199,3 +199,48 @@ envelope.addEventListener("keydown", (e) => {
 
 $("#closeLetter").addEventListener("click", () => modal.classList.add("hidden"));
 $("#restart").addEventListener("click", () => window.location.reload());
+
+const replyForm = $("#replyForm");
+const replyStatus = $("#replyStatus");
+const note = replyForm.elements.message;
+let replyId;
+note.addEventListener("input", () => {
+  replyId = null;
+  note.setCustomValidity("");
+});
+replyForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!note.value.trim()) {
+    note.setCustomValidity("Write a few words first 💜");
+    note.reportValidity();
+    return;
+  }
+  const send = replyForm.querySelector("button");
+  if (send.disabled) return;
+  send.disabled = note.readOnly = true;
+  replyStatus.textContent = "Sending your letter…";
+  try {
+    replyId ||= crypto.randomUUID();
+    const response = await fetch(replyForm.action, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({id: replyId, message: note.value}),
+      signal: AbortSignal.timeout(20000)
+    });
+    if (response.status === 429) {
+      replyStatus.textContent = "Please wait 30 seconds before sending another letter.";
+    } else if (response.ok && (await response.json()).saved) {
+      replyForm.reset();
+      replyForm.hidden = true;
+      replyStatus.classList.add("delivered");
+      replyStatus.textContent = "Your letter is in your Baby’s inbox 💜";
+      confetti(40);
+    } else {
+      replyStatus.textContent = "Couldn’t save your letter. Keep a copy and try again later.";
+    }
+  } catch {
+    replyStatus.textContent = "Couldn’t confirm delivery. Try sending again.";
+  } finally {
+    send.disabled = note.readOnly = false;
+  }
+});

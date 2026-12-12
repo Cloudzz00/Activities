@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private inbox</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="screen active">
+    <article class="letter mailbox">
+      <h1>My letters 💜</h1>
+      {% if rows is defined %}
+        <a href="{{ url_for('letters.inbox') }}">Lock inbox</a>
+        {% for date, message, emailed in rows %}
+          <section>
+            <small>{{ date }} · {{ 'Email accepted' if emailed else 'Email unconfirmed' }}</small>
+            <p>{{ message }}</p>
+          </section>
+        {% else %}
+          <p>No letters yet.</p>
+        {% endfor %}
+      {% else %}
+        <form method="post">
+          <label>Inbox password<input type="password" name="password" required autocomplete="current-password"></label>
+          {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+          <button class="btn">Unlock inbox</button>
+        </form>
+      {% endif %}
+    </article>
+  </main>
+</body>
+</html>

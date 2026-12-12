@@ -3,8 +3,11 @@ import os
 from flask import Flask, render_template
 
 from content import CONTENT
+from letters import letters
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 65536
+app.register_blueprint(letters)
 
 
 @app.route("/")

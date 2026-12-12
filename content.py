@@ -37,11 +37,15 @@ CONTENT = {
     # The letter inside the envelope
     "letter_greeting": "My Baby,",
     "letter_body": [
-        "Happy 1st monthsary! I can't believe it's already been a month since you said yes.",
-        "Thank you for every conversation, every laugh, and every moment you've shared with me. "
-        "You've made this month one of the happiest of my life.",
-        "I know this is just the beginning, and I'm so excited for every month (and year) to come with you.",
-        "I love you, today and every day after this.",
+        "Happy 1st monthsary, Babyyyyy! Ever since you said yes on November 21, "
+        "I’ve had two little questions in my head whenever I look at the clock. "
+        "What time is it in Italy? And is my Baby awake yet?",
+        "Sometimes I’m getting ready for bed here in the Philippines while you still have half a day ahead of you. "
+        "I love waking up and getting to hear how the rest of your day went. Even the tiny details make me feel closer to you.",
+        "I wish I could hand you these purple tulips myself today. I’d love to see you smile, "
+        "pull you into a hug, and stay there a little longer than you expect.",
+        "Until I can, I’ll keep making time for us. Thank you for making time for me, too. "
+        "Mahal na mahal kita, Baby. Ti amo. 💜",
     ],
     "letter_closing": "Forever yours,",
 }

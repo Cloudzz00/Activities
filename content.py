@@ -12,7 +12,7 @@ CONTENT = {
 
     # The day you became official (YYYY-MM-DD). Used for the "days together" counter.
     # Set to "" to hide the counter.
-    "since": "2026-11-05",
+    "since": "2026-11-21",
 
     # Intro screen
     "title": "Happy 1st Monthsary",

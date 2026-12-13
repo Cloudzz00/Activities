@@ -67,10 +67,10 @@
       </button>
       {% endfor %}
     </div>
-    <button class="btn hidden" id="toEnvelope" data-next="mail">One last thing... 💜</button>
+    <button class="btn hidden" id="toEnvelope" data-next="duo">One match before my letter? 💜</button>
   </section>
 
-  <!-- 5. Envelope -->
+  {% include "duo.html" %}
   <section class="screen" id="mail">
     <h2 class="title small">You've got mail, {{ c.her_name }}!</h2>
     <p class="subtitle" id="mailHint">Tap the envelope to open it</p>
@@ -115,5 +115,6 @@
   </div>
 
   <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='duo.js') }}"></script>
 </body>
 </html>

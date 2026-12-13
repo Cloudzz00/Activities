@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60">
+ <defs>
+  <radialGradient id="a" cx=".4" cy=".25" r=".8">
+   <stop stop-color="#aa92ff"/><stop offset="1" stop-color="#442080"/>
+  </radialGradient>
+  <path id="wing" d="M27 25Q19 12 2 14Q11 23 6 35Q16 30 23 44Z"/>
+ </defs>
+ <g fill="url(#a)" stroke="#dec2ff" stroke-width="2" stroke-linejoin="round">
+  <use href="#wing"/><use href="#wing" transform="translate(80) scale(-1 1)"/>
+  <path d="M19 5L34 15Q40 13 46 15L61 5L59 27Q68 47 40 56Q12 47 21 27Z"/>
+ </g>
+ <ellipse cx="40" cy="36" rx="16" ry="12" fill="#27174e"/>
+ <path fill="#ffb9eb" d="M40 24L34 17L40 10L46 17Z"/>
+ <path stroke="#ffed9c" stroke-width="5" stroke-linecap="round" d="M32 34l2 3m14-3l-2 3"/>
+</svg>

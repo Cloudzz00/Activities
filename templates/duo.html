@@ -1,0 +1,21 @@
+<section class="screen" id="duo" aria-labelledby="duoTitle">
+  <h2 id="duoTitle" class="title small">Forever Duo</h2>
+  <p class="duo-note">Italy × Philippines · Even oceans apart, you’re still my favorite teammate.</p>
+  <div class="arena">
+    <header><span>Base <b id="lives">♥♥♥</b></span><span id="wave">Wave 1 / 3</span><span id="cleared">0 / 12</span></header>
+    <div class="lanes">
+      {% for lane in ['Top', 'Mid', 'Bot'] %}
+      <button class="lane" type="button" disabled aria-label="Defend {{ lane }} lane">
+        <span class="tower"><img src="{{ url_for('static', filename='tulip.svg') }}" alt="">{{ lane }}</span>
+        <span class="track"></span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="duo-panel">
+      <p id="duoHint" role="status">Tap a lane to hit the nearest sprite. Keep them away from our tulips!</p>
+      <button class="btn" id="duoStart">Start match</button>
+      <button class="btn hidden" id="duoSkill" disabled>✦ Duo burst · 0 / 4</button>
+    </div>
+  </div>
+  <button id="duoExit">Skip to my letter →</button>
+</section>

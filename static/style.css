@@ -283,3 +283,42 @@ body {
 @media (prefers-reduced-motion: reduce) { .delivered::before { animation: none; } }
 .mailbox p { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .7rem; }
 .mailbox small, .mailbox a { color: var(--rose); }
+
+/* Forever Duo */
+#duo { gap: .75rem; padding: 1rem; }
+.duo-note { max-width: 29rem; font-size: .95rem; }
+.arena {
+  width: min(100%, 33rem); padding: .9rem; border-radius: 24px; color: white;
+  background: radial-gradient(ellipse at top, #503886, #21173f 75%);
+  box-shadow: 0 12px 32px #44205c40, inset 0 0 0 2px #b994eb;
+}
+.arena header { display: flex; align-items: center; justify-content: space-between; font-size: .88rem; padding: 0 .3rem .8rem; }
+#lives { color: #ff99c9; letter-spacing: 2px; }
+#wave { color: #ffdf99; }
+.lanes { display: grid; gap: .45rem; }
+.lane {
+  display: flex; align-items: center; height: clamp(72px, 12vh, 100px);
+  border: 1px solid #af90f960; border-radius: 14px; cursor: pointer; color: white;
+  background: linear-gradient(90deg,#623986,#305674 48%,#643274);
+  touch-action: manipulation; overflow: hidden; opacity: 1;
+}
+.lane:enabled:active { filter: brightness(1.45); }
+.tower { width: 17%; font: bold .68rem sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+.tower img { display: block; margin: 0 auto 3px; width: 28px; filter: drop-shadow(0 0 6px #f6dcff); }
+.track {
+  position: relative; flex: 1; margin-right: 23px; height: 32px; pointer-events: none;
+  background: repeating-linear-gradient(115deg,#ffffff12 0 18px,transparent 19px 21px);
+  border-block: 1px solid #d0caff45;
+}
+.sprite {
+  position: absolute; top: 50%; transform: translate(-50%,-50%); width: 42px; height: 34px;
+  background: url(sprite.svg) center/contain no-repeat; filter: drop-shadow(0 3px 3px #18112b);
+}
+.sprite.elite { filter: hue-rotate(65deg) drop-shadow(0 0 4px #ffbd54); }
+.sprite::before { content: ""; position: absolute; inset: -6px 6px auto; height: 4px; border-radius: 5px;
+  background: linear-gradient(to right,#ffafc3 var(--hp),#291739 var(--hp)); }
+.duo-panel p { margin: .8rem auto; font-size: .9rem; max-width: 26rem; color: #f4eaff; }
+.duo-panel button { font-size: .94rem; padding: .85rem 1.35rem; }
+#duoSkill:disabled { background: #423563; box-shadow: inset 0 0 0 1px #a98ae0; cursor: default; }
+#duoSkill:enabled { background: linear-gradient(120deg,#ffe7ae,#ffbce3); color: #43204f; }
+#duoExit { border: 0; padding: .75rem; background: transparent; color: var(--rose); font: inherit; cursor: pointer; text-decoration: underline; }

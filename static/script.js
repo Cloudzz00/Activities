@@ -244,3 +244,19 @@ replyForm.addEventListener("submit", async (event) => {
     send.disabled = note.readOnly = false;
   }
 });
+
+const ending = $("#ending");
+const film = ending.querySelector("video");
+function playEnding() {
+  film.currentTime = 0;
+  film.play().catch(() => {
+    // Native controls remain available if the browser blocks playback.
+    if (ending.open) film.focus();
+  });
+}
+$("#watchEnding").onclick = () => {
+  ending.showModal();
+  playEnding();
+};
+$("#replayEnding").onclick = playEnding;
+ending.onclose = () => film.pause();

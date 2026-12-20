@@ -72,9 +72,9 @@ Open the collection from the intro or the final letter. Edit `open_when` and
 in `static/`. The garden uses the start date and the visitor's local date.
 Extra flowers stay in that browser's local storage.
 
-The music menu loads Spotify on demand. Press play, then collapse the menu
-to keep listening. Spotify may limit playback to a preview. For looping
-playback, place an authorized copy at `static/hey-there-delilah.mp3`.
+The music menu links to a Spotify search for “11,100 km” by Minimal Days.
+For looping playback, place an authorized copy at
+`static/minimal-days-11100-km.mp3` on the server.
 
 Anything in `static/` is publicly accessible on a deployed site. Only use
 media you have permission to share. Restart Gunicorn after changing content.

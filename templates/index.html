@@ -98,6 +98,7 @@
       <p class="closing" style="animation-delay: {{ 0.4 + c.letter_body|length * 0.6 }}s">
         {{ c.letter_closing }}<br><span class="sign">{{ c.your_name }}</span>
       </p>
+      <button class="btn" id="watchEnding">▶ Until Our First Hug · 33s</button>
       <details id="writeBack">
         <summary class="btn">Write Back to Me 💜</summary>
         <form id="replyForm" action="{{ url_for('letters.reply') }}" method="post">
@@ -117,6 +118,13 @@
     </article>
   </div>
 
+  <dialog id="ending" aria-label="Until Our First Hug">
+    <video controls playsinline muted preload="none" aria-label="Until Our First Hug" src="/static/ending.mp4"></video>
+    <form method="dialog">
+      <button type="button" id="replayEnding">↻ Replay</button>
+      <button>Back to letter</button>
+    </form>
+  </dialog>
   <script src="{{ url_for('static', filename='script.js') }}"></script>
   <script src="{{ url_for('static', filename='duo.js') }}"></script>
   {% include "keepsakes.html" %}

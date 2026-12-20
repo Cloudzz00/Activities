@@ -1,10 +1,6 @@
 (() => {
   const book = document.querySelector("#book");
   const song = document.querySelector("#song");
-  const frame = song.querySelector("iframe");
-  song.ontoggle = () => {
-    if (song.open && frame && !frame.src) frame.src = frame.dataset.src;
-  };
 
   const clocks = [...book.querySelectorAll("time")].map(el => {
     const timeZone = el.dataset.zone;

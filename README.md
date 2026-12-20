@@ -72,8 +72,8 @@ Open the collection from the intro or the final letter. Edit `open_when` and
 in `static/`. The garden uses the start date and the visitor's local date.
 Extra flowers stay in that browser's local storage.
 
-The music menu embeds “Hey There Delilah” by Plain White T’s via YouTube.
-An authorized copy at `static/hey-there-delilah.mp3` takes precedence and loops.
+The music menu embeds “11,100 km” by Minimal Days via YouTube.
+An authorized copy at `static/minimal-days-11100-km.mp3` takes precedence and loops.
 Opening the ending stops the music so the film’s own instrumental can play.
 
 Anything in `static/` is publicly accessible on a deployed site. Only use

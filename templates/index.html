@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="/static/keepsakes.css">
 </head>
 <body>
   <div id="bg" aria-hidden="true"></div>
@@ -27,6 +28,7 @@
       <img class="tulip-img" src="{{ url_for('static', filename='tulip.svg') }}" alt="">
     </div>
     <button class="btn" data-next="ask">Start the Celebration 🎉</button>
+    <button class="our-link" data-book>Explore our little world →</button>
   </section>
 
   <!-- 2. The question -->
@@ -109,6 +111,7 @@
       </details>
       <div class="letter-actions">
         <button class="btn ghost" id="closeLetter">Close</button>
+        <button class="btn ghost" data-book>Our little world</button>
         <button class="btn" id="restart">Replay ♡</button>
       </div>
     </article>
@@ -116,5 +119,7 @@
 
   <script src="{{ url_for('static', filename='script.js') }}"></script>
   <script src="{{ url_for('static', filename='duo.js') }}"></script>
+  {% include "keepsakes.html" %}
+  <script src="/static/keepsakes.js"></script>
 </body>
 </html>

@@ -64,3 +64,19 @@ the shell before starting the server. With no DATABASE_URL outside Render,
 letters stay in instance/letters.sqlite3. Missing email settings leave them
 in the inbox only. Without an inbox password, submissions are disabled.
 Run `python -m unittest -v` for isolated tests with simulated email.
+
+## Our little world
+
+Open the collection from the intro or the final letter. Edit `open_when` and
+`memories` in `content.py`. The fourth field of a memory can name a photo
+in `static/`. The garden uses the start date and the visitor's local date.
+Extra flowers stay in that browser's local storage.
+
+The music menu loads Spotify on demand. Press play, then collapse the menu
+to keep listening. Spotify may limit playback to a preview. For looping
+playback, place an authorized copy at `static/hey-there-delilah.mp3`.
+Add recordings such as `static/voice-Good-night.mp3` to the Voice page
+(MP3, M4A, WAV or OGG). The file picker only plays files locally.
+
+Anything in `static/` is publicly accessible on a deployed site. Only use
+media you have permission to share. Restart Gunicorn after changing content.

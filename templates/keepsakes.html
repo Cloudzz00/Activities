@@ -1,0 +1,71 @@
+<details id="song">
+  <summary>♫ &nbsp; Hey There Delilah</summary>
+  {% if local_song %}
+    <audio controls loop preload="none" src="/static/hey-there-delilah.mp3"></audio>
+  {% else %}
+    <iframe title="Hey There Delilah by Plain White T’s" height="152"
+      data-src="https://open.spotify.com/embed/track/4RCWB3V8V0dignt99LZ8vH"
+      allow="autoplay; encrypted-media; picture-in-picture"></iframe>
+    <a target="_blank" rel="noopener" href="https://open.spotify.com/search/Hey%20There%20Delilah%20Plain%20White%20T%27s">Find the song on Spotify ↗</a>
+  {% endif %}
+</details>
+
+<dialog id="book" aria-labelledby="bookTitle">
+  <header><h2 id="bookTitle">Our little world</h2>
+    <form method="dialog"><button aria-label="Close">×</button></form>
+  </header>
+  <nav aria-label="Our little world">
+    {% for name in ['Map', 'Letters', 'Memories', 'Voice', 'Garden'] %}
+      <button aria-controls="page{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ name }}</button>
+    {% endfor %}
+  </nav>
+  <section id="page1">
+    <div class="night">
+      <svg viewBox="0 0 560 260" role="img" aria-label="A heart travels from the Philippines to Italy">
+        <path id="flight" d="M516 190 Q340 -32 82 80" fill="none" stroke="#ffe6bc" stroke-width="2" stroke-dasharray="5 7"/>
+        <g fill="#fff1cb"><circle cx="82" cy="80" r="6"/><circle cx="516" cy="190" r="6"/></g>
+        <text x="-15" y="11" fill="#ffb9dd" font-size="40">♥<animateMotion dur="7s" repeatCount="indefinite"><mpath href="#flight"/></animateMotion></text>
+      </svg>
+      <div class="zones">
+        {% for country, zone in [('Italy','Europe/Rome'), ('Philippines','Asia/Manila')] %}
+          <div>{{ country }}<time data-zone="{{ zone }}"></time><small></small></div>
+        {% endfor %}
+      </div>
+    </div>
+    <p>My favorite question every morning is still “Is my Baby awake yet?”</p>
+  </section>
+  <section id="page2" hidden>
+    <h3>Open when…</h3>
+    {% for mood, note in c.open_when %}
+      <details><summary>♡ &nbsp; {{ mood }}</summary><p>{{ note }}</p></details>
+    {% endfor %}
+  </section>
+  <section id="page3" hidden>
+    <h3>Our story</h3>
+    {% for label, title, note, photo in c.memories %}
+      <details class="memory" {% if loop.first %}open{% endif %}>
+        <summary><small>{{ label }}{% if loop.first and since %} · {{ since.strftime('%d %B %Y') }}{% endif %}</small>{{ title }}</summary>
+        {% if photo %}<img src="{{ url_for('static', filename=photo) }}" alt="{{ title }}">{% endif %}
+        <p>{{ note }}</p>
+      </details>
+    {% endfor %}
+  </section>
+  <section id="page4" hidden>
+    <h3>A voice from home</h3>
+    {% for voice in voices %}
+      <p>{{ voice[6:].rsplit('.', 1)[0] | replace('-', ' ') }}</p>
+      <audio controls preload="none" src="{{ url_for('static', filename=voice) }}"></audio>
+    {% endfor %}
+    <p>Choose a voice note to listen here. It stays on this device.</p>
+    <input id="noteFile" type="file" accept="audio/*" aria-label="Choose a voice note">
+    <audio id="notePlayer" controls hidden></audio>
+  </section>
+  <section id="page5" hidden>
+    <h3>Our tulip garden</h3>
+    <p>A flower for the day we started, then one for every month together.</p>
+    <div id="bed" data-start="{{ c.since }}"></div>
+    <p id="bloomCount" role="status"></p>
+    <button id="plant">Plant a tulip</button>
+    <small id="gardenHint">Extra tulips are saved in this browser.</small>
+  </section>
+</dialog>

@@ -49,3 +49,17 @@ CONTENT = {
     ],
     "letter_closing": "Forever yours,",
 }
+
+CONTENT["open_when"] = [
+    ("you miss me", "Put your hand against your cheek for a second. Pretend it’s mine. I’d kiss your forehead and ask you to tell me every tiny thing that happened today."),
+    ("you can’t sleep", "Imagine our first quiet walk together. We’ve got nowhere to be, your fingers are tucked between mine, and every few steps I look over just to see you there."),
+    ("today was hard", "You can call me and say absolutely nothing, Baby. I’ll stay on the line while you take a breath. The rest can wait."),
+    ("you need a smile", "Try saying “Babyyyyy” out loud. Now picture me in the Philippines grinning at my phone like an idiot. Works every time."),
+]
+
+# Label, title, note, optional image filename in static/
+CONTENT["memories"] = [
+    ("Day one", "You said yes", "Somewhere between Italy and the Philippines, we became us.", ""),
+    ("Our little ritual", "The quiet calls", "I used to think I’d need a hundred things to say. Then I found out how lovely it is to just hear you there.", ""),
+    ("Month one", "A handful of purple tulips", "I wanted to give you flowers, so I made a place where you can come back and watch them grow.", ""),
+]

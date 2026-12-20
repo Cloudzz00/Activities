@@ -30,8 +30,8 @@ CONTENT = {
         "You make time for us, even when my night is still your afternoon.",
         "You tell me the little things about your day, and I feel like I was there.",
         "One “Babyyyyy” from you and I’m grinning at my phone.",
-        "I love how we can sit quietly on a call and still feel close.",
-        "You make me dream of ordinary things, like holding your hand on a walk.",
+        "Even on a busy day, seeing your name pop up makes me smile.",
+        "You make me look forward to the day we finally meet in person.",
     ],
 
     # The letter inside the envelope
@@ -51,15 +51,14 @@ CONTENT = {
 }
 
 CONTENT["open_when"] = [
-    ("you miss me", "Put your hand against your cheek for a second. Pretend it’s mine. I’d kiss your forehead and ask you to tell me every tiny thing that happened today."),
-    ("you can’t sleep", "Imagine our first quiet walk together. We’ve got nowhere to be, your fingers are tucked between mine, and every few steps I look over just to see you there."),
-    ("today was hard", "You can call me and say absolutely nothing, Baby. I’ll stay on the line while you take a breath. The rest can wait."),
+    ("you miss me", "I miss you too, Baby. Sometimes I reread our messages and catch myself smiling at the same parts all over again."),
+    ("you can’t sleep", "It’s okay to put your phone down, Baby. My messages will still be here when you wake up. Sending you a goodnight kiss all the way from the Philippines. Buonanotte, amore mio. 💜"),
+    ("today was hard", "You don’t have to find the right words, Baby. Send me a little purple heart if that’s all you have the energy for. I’ll know you need a little extra love."),
     ("you need a smile", "Try saying “Babyyyyy” out loud. Now picture me in the Philippines grinning at my phone like an idiot. Works every time."),
 ]
 
 # Label, title, note, optional image filename in static/
 CONTENT["memories"] = [
     ("Day one", "You said yes", "Somewhere between Italy and the Philippines, we became us.", ""),
-    ("Our little ritual", "The quiet calls", "I used to think I’d need a hundred things to say. Then I found out how lovely it is to just hear you there.", ""),
     ("Month one", "A handful of purple tulips", "I wanted to give you flowers, so I made a place where you can come back and watch them grow.", ""),
 ]

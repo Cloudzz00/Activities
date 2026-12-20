@@ -58,9 +58,8 @@
 .memory summary { list-style: none; font-weight: 600; }
 .memory summary::after { content: "+"; float: right; }
 .memory[open] summary::after { content: "−"; }
-.memory img, #book input, #book audio, #song audio { width: 100%; }
-#page4, #page5 { text-align: center; }
-#book audio { margin-top: 12px; }
+.memory img, #song audio { width: 100%; }
+#page4 { text-align: center; }
 #bed {
   display: flex;
   flex-wrap: wrap;

@@ -32,29 +32,18 @@
       timer = setInterval(update, 10000);
     };
   });
-  const pauseNotes = () => book.querySelectorAll("audio").forEach(audio => audio.pause());
   book.onclose = () => {
     clearInterval(timer);
-    pauseNotes();
   };
   const buttons = book.querySelectorAll("nav button");
   buttons.forEach(button => {
     button.onclick = () => {
-      pauseNotes();
       buttons.forEach(item => {
         item.setAttribute("aria-pressed", String(item === button));
         document.getElementById(item.getAttribute("aria-controls")).hidden = item !== button;
       });
     };
   });
-  const player = document.querySelector("#notePlayer");
-  document.querySelector("#noteFile").onchange = event => {
-    const file = event.target.files[0];
-    if (!file) return;
-    if (player.src) URL.revokeObjectURL(player.src);
-    player.src = URL.createObjectURL(file);
-    player.hidden = false;
-  };
 
   const bed = document.querySelector("#bed");
   const key = "tulips:" + bed.dataset.start;

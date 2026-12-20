@@ -15,7 +15,7 @@
     <form method="dialog"><button aria-label="Close">×</button></form>
   </header>
   <nav aria-label="Our little world">
-    {% for name in ['Map', 'Letters', 'Memories', 'Voice', 'Garden'] %}
+    {% for name in ['Map', 'Letters', 'Memories', 'Garden'] %}
       <button aria-controls="page{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ name }}</button>
     {% endfor %}
   </nav>
@@ -51,16 +51,6 @@
     {% endfor %}
   </section>
   <section id="page4" hidden>
-    <h3>A voice from home</h3>
-    {% for voice in voices %}
-      <p>{{ voice[6:].rsplit('.', 1)[0] | replace('-', ' ') }}</p>
-      <audio controls preload="none" src="{{ url_for('static', filename=voice) }}"></audio>
-    {% endfor %}
-    <p>Choose a voice note to listen here. It stays on this device.</p>
-    <input id="noteFile" type="file" accept="audio/*" aria-label="Choose a voice note">
-    <audio id="notePlayer" controls hidden></audio>
-  </section>
-  <section id="page5" hidden>
     <h3>Our tulip garden</h3>
     <p>A flower for the day we started, then one for every month together.</p>
     <div id="bed" data-start="{{ c.since }}"></div>

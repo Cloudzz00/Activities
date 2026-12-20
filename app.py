@@ -18,7 +18,6 @@ def index():
     since = date.fromisoformat(CONTENT["since"]) if CONTENT["since"] else None
     return render_template(
         "index.html", c=CONTENT, since=since,
-        voices=sorted(p.name for p in media.glob("voice-*") if p.suffix.lower() in {".mp3", ".wav", ".m4a", ".ogg"}),
         local_song=(media / "hey-there-delilah.mp3").is_file(),
     )
 

@@ -75,8 +75,6 @@ Extra flowers stay in that browser's local storage.
 The music menu loads Spotify on demand. Press play, then collapse the menu
 to keep listening. Spotify may limit playback to a preview. For looping
 playback, place an authorized copy at `static/hey-there-delilah.mp3`.
-Add recordings such as `static/voice-Good-night.mp3` to the Voice page
-(MP3, M4A, WAV or OGG). The file picker only plays files locally.
 
 Anything in `static/` is publicly accessible on a deployed site. Only use
 media you have permission to share. Restart Gunicorn after changing content.

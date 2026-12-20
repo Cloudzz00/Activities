@@ -18,7 +18,7 @@ def index():
     since = date.fromisoformat(CONTENT["since"]) if CONTENT["since"] else None
     return render_template(
         "index.html", c=CONTENT, since=since,
-        local_song=(media / "minimal-days-11100-km.mp3").is_file(),
+        local_song=(media / "hey-there-delilah.mp3").is_file(),
     )
 
 

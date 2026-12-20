@@ -255,6 +255,10 @@ function playEnding() {
   });
 }
 $("#watchEnding").onclick = () => {
+  const music = $("#song");
+  music.open = false;
+  music.querySelector("audio")?.pause();
+  music.querySelector("iframe")?.removeAttribute("src");
   ending.showModal();
   playEnding();
 };

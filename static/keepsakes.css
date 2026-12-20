@@ -14,7 +14,7 @@
   font-size: .8rem;
 }
 #song[open] { width: min(340px, 94vw); padding: 0 10px 12px; }
-#song a { display: block; text-align: center; color: inherit; }
+#song iframe { display: block; width: 100%; height: 200px; border: 0; border-radius: 12px; }
 #song summary, #book summary { cursor: pointer; padding: .7rem 1rem; }
 #song summary { list-style: none; }
 .screen.active, #duo.active { padding-top: 4rem; }
